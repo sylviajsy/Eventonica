@@ -15,15 +15,15 @@ app.use(express.json());
 //     res.json({ message: 'Hola, from My template ExpressJS with React-Vite' });
 // });
 
-// // create the get request for students in the endpoint '/api/students'
-// app.get('/api/students', async (req, res) => {
-//     try {
-//         const { rows: students } = await db.query('SELECT * FROM students');
-//         res.send(students);
-//     } catch (e) {
-//         return res.status(400).json({ e });
-//     }
-// });
+// create the get all requests for events in the endpoint '/api/events'
+app.get('/api/events', async (req, res) => {
+    try {
+        const { rows: events } = await db.query('SELECT * FROM events');
+        res.send(events);
+    } catch (e) {
+        return res.status(500).json({ e });
+    }
+});
 
 // // create the POST request
 // app.post('/api/students', async (req, res) => {
@@ -84,7 +84,8 @@ app.use(express.json());
 //     }
 //   })
 
-  app.get("/db-test", async (req, res) => {
+// db connection
+app.get("/db-test", async (req, res) => {
   const result = await db.query("SELECT * from events");
   res.json(result.rows);
 });
