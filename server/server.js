@@ -25,28 +25,41 @@ app.get('/api/events', async (req, res) => {
     }
 });
 
-// // create the POST request
-// app.post('/api/students', async (req, res) => {
-//     try {
-//         const newStudent = {
-//             firstname: req.body.firstname,
-//             lastname: req.body.lastname,
-//             iscurrent: req.body.iscurrent
-//         };
-//         //console.log([newStudent.firstname, newStudent.lastname, newStudent.iscurrent]);
-//         const result = await db.query(
-//             'INSERT INTO students(firstname, lastname, is_current) VALUES($1, $2, $3) RETURNING *',
-//             [newStudent.firstname, newStudent.lastname, newStudent.iscurrent],
-//         );
-//         console.log(result.rows[0]);
-//         res.json(result.rows[0]);
+// create the POST request
+app.post('/api/events', async (req, res) => {
+    try {
+        const newEvents = {
+            name: req.body.name,
+            category: req.body.category,
+            event_date: req.body.event_date,
+            location: req.body.location,
+            duration_minutes: req.body.duration
+        };
 
-//     } catch (e) {
-//         console.log(e);
-//         return res.status(400).json({ e });
-//     }
+        console.log([newEvents.name, newEvents.category, newEvents.event_date,
+            newEvents.location, newEvents.duration_minutes
+        ]);
 
-// });
+        const result = await db.query(
+            'INSERT INTO events (name, category, event_date, location, description, duration_minutes) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *'
+            ,[
+                newEvents.name,
+                newEvents.category || null,
+                newEvents.event_date,
+                newEvents.location || null,
+                newEvents.description || null,
+                newEvents.duration_minutes ? Number(duration_minutes) : null,
+            ]
+        );
+        console.log(result.rows[0]);
+        res.json(result.rows[0]);
+
+    } catch (e) {
+        console.log(e);
+        return res.status(400).json({ e });
+    }
+
+});
 
 // // delete request for students
 // app.delete('/api/students/:studentId', async (req, res) => {

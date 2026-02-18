@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict drxCB3e6Z4k0aAjMjK0nXiTTshx2Z8pKfutWsaR0H7wGViYSi172yXVa7T6fGSq
+\restrict 6z3Cpf9Ae4cJjeh5t40uH67sImq3XrFGAOLvDatucbcaabZwsBXU7qpy9fLe7aj
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 14.19 (Homebrew)
@@ -34,7 +34,9 @@ CREATE TABLE public.events (
     location text,
     description text,
     is_favorite boolean DEFAULT false NOT NULL,
-    created_at timestamp with time zone DEFAULT now() NOT NULL
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    duration_minutes integer,
+    CONSTRAINT duration_positive CHECK (((duration_minutes IS NULL) OR (duration_minutes > 0)))
 );
 
 
@@ -73,8 +75,8 @@ ALTER TABLE ONLY public.events ALTER COLUMN id SET DEFAULT nextval('public.event
 -- Data for Name: events; Type: TABLE DATA; Schema: public; Owner: techtonica
 --
 
-COPY public.events (id, name, category, event_date, location, description, is_favorite, created_at) FROM stdin;
-1	Birthday	Celebration	2026-02-20	Austin,TX	A birthday party for my bestie	f	2026-02-17 20:37:03.017481-06
+COPY public.events (id, name, category, event_date, location, description, is_favorite, created_at, duration_minutes) FROM stdin;
+1	Birthday	Celebration	2026-02-20	Austin,TX	A birthday party for my bestie	f	2026-02-17 20:37:03.017481-06	\N
 \.
 
 
@@ -97,5 +99,5 @@ ALTER TABLE ONLY public.events
 -- PostgreSQL database dump complete
 --
 
-\unrestrict drxCB3e6Z4k0aAjMjK0nXiTTshx2Z8pKfutWsaR0H7wGViYSi172yXVa7T6fGSq
+\unrestrict 6z3Cpf9Ae4cJjeh5t40uH67sImq3XrFGAOLvDatucbcaabZwsBXU7qpy9fLe7aj
 
