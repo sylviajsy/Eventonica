@@ -99,6 +99,7 @@ app.put('/api/events/:id', async (req, res) =>{
     const query = `UPDATE events SET name=$1, category=$2, event_date=$3, location=$4, description=$5, duration_minutes=$6, is_favorite=$7 WHERE id=${id} RETURNING *`;
     const values = [updatedEvent.name, updatedEvent.category, updatedEvent.event_date,
         updatedEvent.location, updatedEvent.description, updatedEvent.duration_minutes, updatedEvent.is_favorite];
+
     try {
       const updated = await db.query(query, values);
       console.log(updated.rows[0]);
@@ -109,6 +110,26 @@ app.put('/api/events/:id', async (req, res) =>{
       return res.status(400).json({e})
     }
   })
+
+//   PUT Fav/unFav
+app.put('/api/events/:id/fav', async(req, res) => {
+    try {
+        const id = req.params.id;
+        const result = await db.query(
+            `
+                UPDATE events
+                SET is_favorite = NOT is_favorite
+                WHERE id = $1
+                RETURNING *
+            `,
+            [id]
+        );
+        res.json(result.rows[0]);
+    }catch(e){
+      console.log(e);
+      return res.status(400).json({e})
+    }
+})
 
 // db connection
 app.get("/db-test", async (req, res) => {
