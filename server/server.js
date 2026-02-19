@@ -155,6 +155,13 @@ app.get('/api/events/search', async (req, res) => {
             conditions.push(`event_date = $${values.length}`);
         }
 
+        // If no search criteria
+        if (conditions.length === 0) {
+            return res.status(400).json({
+                error: "Provide at least one of: name, category, date",
+            });
+        }
+
         const whereClause = `WHERE ${conditions.join(" AND ")}`;
 
         const result = await db.query(
