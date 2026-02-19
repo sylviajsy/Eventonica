@@ -131,6 +131,48 @@ app.put('/api/events/:id/fav', async(req, res) => {
     }
 })
 
+// Get Search endpoint
+app.get('/api/events/search', async (req, res) => {
+    try {
+        const { name, category, date } = req.query;
+
+        const conditions = [];
+        const values = [];
+
+        if (name) {
+            values.push(`%${name}%`);
+            conditions.push(`name ILIKE $${values.length}`);
+        }
+
+        if (category) {
+            values.push(`%${category}%`);
+            conditions.push(`category ILIKE $${values.length}`);
+        }
+
+        if (date) {
+            // Date Format YYYY-MM-DD
+            values.push(date);
+            conditions.push(`event_date = $${values.length}`);
+        }
+
+        const whereClause = `WHERE ${conditions.join(" AND ")}`;
+
+        const result = await db.query(
+            `
+                SELECT *
+                FROM events
+                ${whereClause}
+                ORDER BY event_date, id
+            `,
+            values
+        );
+        res.json(result.rows);
+    }catch(e){
+      console.log(e);
+      return res.status(400).json({e})
+    }
+})
+
 // db connection
 app.get("/db-test", async (req, res) => {
   const result = await db.query("SELECT * from events");
