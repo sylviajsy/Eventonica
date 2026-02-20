@@ -16,8 +16,8 @@ const formatDate = (dateString) => {
     return `${yy}/${mm}/${dd}/${hh}:${min}`;
 };
 
-const EventTable = ({ event }) => {
-// , toUpdate, toDelete
+const EventTable = ({ events, onUpdate, onStartEdit }) => {
+// , toDelete
     // const onUpdate = (toUpdateStudent) => {
     //     toUpdate(toUpdateStudent)
     // }
@@ -36,11 +36,12 @@ const EventTable = ({ event }) => {
                         <th>Category</th>
                         <th>Location</th>
                         <th>Duration</th>
+                        <th>Edit</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    {event.map((e) => (
+                    {events.map((e) => (
                         <tr key={e.id}>
                             <td>{e.name}</td>
                             <td>{formatDate(e.event_date)}</td>
@@ -48,6 +49,11 @@ const EventTable = ({ event }) => {
                             <td>{e.category}</td>
                             <td>{e.location}</td>
                             <td>{e.duration_minutes}</td>
+                            <td>
+                                <button onClick={() => onStartEdit(e.id)}>
+                                    ✏️ Edit
+                                </button>
+                            </td>
                         </tr>
                     ))}
                 </tbody>

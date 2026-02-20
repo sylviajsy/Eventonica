@@ -78,10 +78,10 @@ function reducer(state, action) {
                 };
 
             case "CLEAR_EDITING":
-            return {
-                ...state,
-                editingId: null
-            };
+                return {
+                    ...state,
+                    editingId: null
+                };
 
         default:
             return state;
@@ -119,7 +119,7 @@ const ListEvents = () => {
     // }
 
 
-    // //A function to control the update in the parent (student component)
+    // //A function to control the update in the parent
     // const updateStudent = (savedStudent) => {
     //     // console.log("Line 29 savedStudent", savedStudent);
     //     // This function should update the whole list of students - 
@@ -139,21 +139,41 @@ const ListEvents = () => {
     //     })
     // }
 
-    // //A function to handle the Update functionality
-    // const onUpdate = (toUpdateStudent) => {
-    //     //console.log(toUpdateStudent);
-    //     setEditingStudent(toUpdateStudent);
+    //A function to handle the Update functionality
+    const onUpdate = async (updatedEvent) => {
+        try {
+            await fetch(`/api/events/${updatedEvent.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(updatedEvent),
+            });
 
-    // }
+            dispatch({
+                type: "UPDATE_EVENT",
+                payload: updatedEvent
+            });
 
+             dispatch({
+                type: "CLEAR_EDITING",
+            })
+        } catch (error) {
+            console.log(error);
+        } 
+    }
+
+    const onStartEdit = (id) => {
+        dispatch({ type: "SET_EDITING", payload: id });
+    };
 
 
     return (
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
-            <EventTable event={state.events} />
-        {/* toDelete={onDelete} toUpdate={onUpdate}  */}
+            <EventTable events={state.events} onUpdate={onUpdate} onStartEdit={onStartEdit}/>
+        {/* toDelete={onDelete}   */}
         </div>
         {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
         </div>
