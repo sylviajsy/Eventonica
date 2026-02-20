@@ -3,6 +3,7 @@ import * as ioicons from 'react-icons/io5'
 import MyForm from './Form';
 import Student from './EventTable';
 import EventTable from './EventTable';
+import EventModal from './EventModal';
 
 const initialState = {
   events: [],
@@ -142,6 +143,7 @@ const ListEvents = () => {
     //A function to handle the Update functionality
     const onUpdate = async (updatedEvent) => {
         try {
+
             await fetch(`/api/events/${updatedEvent.id}`, {
                 method: "PUT",
                 headers: {
@@ -165,6 +167,7 @@ const ListEvents = () => {
 
     const onStartEdit = (id) => {
         dispatch({ type: "SET_EDITING", payload: id });
+        console.log(id);
     };
 
 
@@ -172,7 +175,8 @@ const ListEvents = () => {
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
-            <EventTable events={state.events} onUpdate={onUpdate} onStartEdit={onStartEdit}/>
+            <EventTable events={state.events} onStartEdit={onStartEdit}/>
+            <EventModal events={state.events} onUpdate={onUpdate}/>
         {/* toDelete={onDelete}   */}
         </div>
         {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
