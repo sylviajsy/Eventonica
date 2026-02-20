@@ -16,7 +16,7 @@ const formatDate = (dateString) => {
     return `${yy}/${mm}/${dd}/${hh}:${min}`;
 };
 
-const EventTable = ({ events, onUpdate, onStartEdit }) => {
+const EventTable = ({ events, onStartEdit }) => {
 // , toDelete
     // const onUpdate = (toUpdateStudent) => {
     //     toUpdate(toUpdateStudent)

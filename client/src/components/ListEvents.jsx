@@ -170,13 +170,19 @@ const ListEvents = () => {
         console.log(id);
     };
 
+    const onCloseEdit = () => {
+        dispatch({ type: "CLEAR_EDITING" })
+    }
+
 
     return (
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
-            <EventTable events={state.events} onStartEdit={onStartEdit}/>
-            <EventModal events={state.events} onUpdate={onUpdate}/>
+            <EventTable events={state.events} onStartEdit={onStartEdit} />
+            {state.editingId && (<EventModal events={state.events.find(e => e.id === state.editingId)} 
+                        onUpdate={onUpdate}
+                        onCloseEdit={onCloseEdit} />)}
         {/* toDelete={onDelete}   */}
         </div>
         {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
