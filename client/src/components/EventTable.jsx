@@ -3,6 +3,19 @@ import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import * as ioicons from 'react-icons/io5'
 
+const formatDate = (dateString) => {
+    if (!dateString) return "N/A";
+    const date = new Date(dateString);
+    
+    const yy = date.getFullYear().toString();
+    const mm = (date.getMonth() + 1).toString().padStart(2, '0');
+    const dd = date.getDate().toString().padStart(2, '0');
+    const hh = date.getHours().toString().padStart(2, '0');
+    const min = date.getMinutes().toString().padStart(2, '0');
+
+    return `${yy}/${mm}/${dd}/${hh}:${min}`;
+};
+
 const EventTable = ({ event }) => {
 // , toUpdate, toDelete
     // const onUpdate = (toUpdateStudent) => {
@@ -28,14 +41,14 @@ const EventTable = ({ event }) => {
 
                 <tbody>
                     {event.map((e) => (
-                    <tr key={e.id}>
-                        <td>{e.name}</td>
-                        <td>{e.event_date}</td>
-                        <td>{e.description}</td>
-                        <td>{e.category}</td>
-                        <td>{e.location}</td>
-                        <td>{e.duration_minutes}</td>
-                    </tr>
+                        <tr key={e.id}>
+                            <td>{e.name}</td>
+                            <td>{formatDate(e.event_date)}</td>
+                            <td>{e.description}</td>
+                            <td>{e.category}</td>
+                            <td>{e.location}</td>
+                            <td>{e.duration_minutes}</td>
+                        </tr>
                     ))}
                 </tbody>
 
