@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useReducer } from 'react'
 import * as ioicons from 'react-icons/io5'
 import MyForm from './Form';
-import Student from './Event';
+import Student from './EventItem';
+import EventItem from './EventItem';
 
 const initialState = {
   events: [],
@@ -152,8 +153,9 @@ const ListEvents = () => {
         <div className="list-events">
             <h2>Techtonica Events </h2>
             <ul>
-                {students.map((student) => {
-                    return <li key={student.id}> <Student student={student} toDelete={onDelete} toUpdate={onUpdate} /></li>
+                {state.events.map((event) => {
+                    return <li key={event.id}> <EventItem event={event} /></li>
+                    // toDelete={onDelete} toUpdate={onUpdate} 
                 })}
             </ul>
         </div>
