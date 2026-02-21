@@ -50,7 +50,7 @@ app.post('/api/events', async (req, res) => {
                 newEvents.event_date,
                 newEvents.location || null,
                 newEvents.description || null,
-                newEvents.duration_minutes ? Number(duration_minutes) : null,
+                newEvents.duration_minutes ? Number(newEvents.duration_minutes) : null,
                 newEvents.is_favorite ?? false
             ]
         );

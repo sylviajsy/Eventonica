@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useReducer } from 'react'
 import * as ioicons from 'react-icons/io5'
-import MyForm from './Form';
-import Student from './EventTable';
 import EventTable from './EventTable';
 import EventModal from './EventModal';
 
@@ -114,11 +112,37 @@ const ListEvents = () => {
         loadEvents();
     }, []);
 
-    // const onSaveStudent = (newStudent) => {
-    //     //console.log(newStudent, "From the parent - List of Students");
-    //     setStudents((students) => [...students, newStudent]);
-    // }
+    // Add a new Event
+    const onAdd = async(updatedEvent) => {
+        try {
 
+            console.log("POST payload:", updatedEvent);
+            const response = await fetch("http://localhost:8080/api/events", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(updatedEvent),
+            });
+
+            if (response.ok){
+                const data = await response.json();
+                console.log("Add Success:", data);
+                dispatch({
+                    type: "ADD_EVENT",
+                    payload: data
+                });
+                dispatch({
+                    type: "CLEAR_EDITING",
+                });
+            }else {
+                const errorData = await response.json(); 
+                console.error("Res not ok:", errorData); 
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
 
     // //A function to control the update in the parent
     // const updateStudent = (savedStudent) => {
@@ -180,9 +204,17 @@ const ListEvents = () => {
         <div className="list-events">
             <h2>Techtonica Events </h2>
             <EventTable events={state.events} onStartEdit={onStartEdit} />
-            {state.editingId && (<EventModal events={state.events.find(e => e.id === state.editingId)} 
-                        onUpdate={onUpdate}
-                        onCloseEdit={onCloseEdit} />)}
+            <button onClick={() => dispatch({ type: "SET_EDITING", payload: "NEW" })}>
+                ➕ Add New Event
+            </button>
+            {state.editingId && (
+                <EventModal 
+                    events={state.editingId === "NEW" 
+                        ? { name: '', event_date: '', description: '', category: '', location: '', duration_minutes: null} 
+                        :state.events.find(e => e.id === state.editingId)
+                    } 
+                    onUpdate={state.editingId === "NEW" ? onAdd : onUpdate}
+                    onCloseEdit={onCloseEdit} />)}
         {/* toDelete={onDelete}   */}
         </div>
         {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
