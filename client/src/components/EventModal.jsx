@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import "../scss/EventModal.css"
 
 const EventModal = ({ events, onUpdate, onCloseEdit }) => {
     const [formData, setFormData] = useState({ ...events });
@@ -13,6 +14,7 @@ const EventModal = ({ events, onUpdate, onCloseEdit }) => {
     };
 
   return (
+    <div className="event-modal-overlay">
     <div className="event-modal">
         <h3>Edit Event</h3>
         <label>Event Name:</label>
@@ -47,6 +49,7 @@ const EventModal = ({ events, onUpdate, onCloseEdit }) => {
         
         <button onClick={handleSubmit}>Save</button>
         <button onClick={onCloseEdit}>Cancel</button>
+    </div>
     </div>
   )
 }
