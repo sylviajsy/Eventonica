@@ -92,9 +92,6 @@ const ListEvents = () => {
     // this is my original state with an array of events 
     const [state, dispatch] = useReducer(reducer, initialState);
 
-    //this is the state needed for the UpdateRequest
-    const [editingEvent, setEditingEvent] = useState(null)
-
     const loadEvents = async() => {
         dispatch({ type: "FETCH_START" });
         // A function to fetch the list of events that will be load anytime that list change
@@ -149,18 +146,23 @@ const ListEvents = () => {
     //     loadStudents();
     // }
 
-    // //A function to handle the Delete funtionality
-    // const onDelete = (student) => {
-    //     //console.log(student, "delete method")
-    //     return fetch(`http://localhost:8080/api/students/${student.id}`, {
-    //         method: "DELETE"
-    //     }).then((response) => {
-    //         //console.log(response);
-    //         if (response.ok) {
-    //             loadStudents();
-    //         }
-    //     })
-    // }
+    //A function to handle the Delete funtionality
+    const onDelete = async (eventId) => {
+        if (window.confirm("Are you sure you want to delete this event?")) {
+            try {
+                const response = await fetch(`http://localhost:8080/api/events/${eventId}`, {
+                    method: "DELETE",
+                });
+                dispatch({ 
+                    type: "DELETE_EVENT", 
+                    payload: eventId 
+                });
+                console.log(`Event ${eventId} deleted successfully.`);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
 
     //A function to handle the Update functionality
     const onUpdate = async (updatedEvent) => {
@@ -201,7 +203,7 @@ const ListEvents = () => {
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
-            <EventTable events={state.events} onStartEdit={onStartEdit} />
+            <EventTable events={state.events} onStartEdit={onStartEdit} onDelete={onDelete}/>
             <button onClick={() => dispatch({ type: "SET_EDITING", payload: "NEW" })}>
                 ➕ Add New Event
             </button>
@@ -212,8 +214,7 @@ const ListEvents = () => {
                         :state.events.find(e => e.id === state.editingId)
                     } 
                     onUpdate={state.editingId === "NEW" ? onAdd : onUpdate}
-                    onCloseEdit={onCloseEdit} />)}
-        {/* toDelete={onDelete}   */}
+                    onCloseEdit={onCloseEdit} />)}  
         </div>
         {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
         </div>

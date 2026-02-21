@@ -16,8 +16,7 @@ const formatDate = (dateString) => {
     return `${yy}/${mm}/${dd}/${hh}:${min}`;
 };
 
-const EventTable = ({ events, onStartEdit }) => {
-// , toDelete
+const EventTable = ({ events, onStartEdit, onDelete }) => {
     // const onUpdate = (toUpdateStudent) => {
     //     toUpdate(toUpdateStudent)
     // }
@@ -52,6 +51,11 @@ const EventTable = ({ events, onStartEdit }) => {
                             <td>
                                 <button onClick={() => onStartEdit(e.id)}>
                                     ✏️ Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button onClick={() => onDelete(e.id)}>
+                                    🗑️ Delete
                                 </button>
                             </td>
                         </tr>
