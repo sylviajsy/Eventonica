@@ -115,8 +115,6 @@ const ListEvents = () => {
     // Add a new Event
     const onAdd = async(updatedEvent) => {
         try {
-
-            console.log("POST payload:", updatedEvent);
             const response = await fetch("http://localhost:8080/api/events", {
                 method: "POST",
                 headers: {
@@ -135,7 +133,7 @@ const ListEvents = () => {
                 dispatch({
                     type: "CLEAR_EDITING",
                 });
-            }else {
+            } else {
                 const errorData = await response.json(); 
                 console.error("Res not ok:", errorData); 
             }

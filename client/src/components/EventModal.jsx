@@ -21,14 +21,16 @@ const EventModal = ({ events, onUpdate, onCloseEdit }) => {
         <form onSubmit={handleSubmit}>
             <label>Event Name:</label>
             <input name="name"
-                    value={formData.name || ''}
-                    onChange={handleChange}/>
+                    value={formData.name}
+                    onChange={handleChange}
+                    required/>
 
             <label>Date:</label>
             <input name="event_date"
                     type="date"
-                    value={formData.event_date || ''}
-                    onChange={handleChange}/>
+                    value={formData.event_date}
+                    onChange={handleChange}
+                    required/>
 
             <label>Description:</label>
             <input name="description"
