@@ -16,7 +16,7 @@ const formatDate = (dateString) => {
     return `${yy}/${mm}/${dd}/${hh}:${min}`;
 };
 
-const EventTable = ({ events, onStartEdit, onDelete }) => {
+const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
     // const onUpdate = (toUpdateStudent) => {
     //     toUpdate(toUpdateStudent)
     // }
@@ -29,19 +29,24 @@ const EventTable = ({ events, onStartEdit, onDelete }) => {
            <table>
                 <thead>
                     <tr>
+                        <th>❤️</th>
                         <th>Name</th>
                         <th>Date</th>
                         <th>Description</th>
                         <th>Category</th>
                         <th>Location</th>
                         <th>Duration</th>
-                        <th>Edit</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {events.map((e) => (
                         <tr key={e.id}>
+                            <td>
+                                <span onClick={() => onToggleFav(e.id)}>
+                                    {e.is_favorite ? "❤️" : "🤍"}
+                                </span>
+                            </td>
                             <td>{e.name}</td>
                             <td>{formatDate(e.event_date)}</td>
                             <td>{e.description}</td>

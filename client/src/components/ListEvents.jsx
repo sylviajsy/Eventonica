@@ -198,12 +198,28 @@ const ListEvents = () => {
         dispatch({ type: "CLEAR_EDITING" })
     }
 
+    const onToggleFav = async (eventId) => {
+        try {
+            const response = await fetch(`http://localhost:8080/api/events/${eventId}/fav`, {
+                method: "PUT",
+            });
+
+            if (response.ok) {
+                dispatch({
+                    type: "TOGGLE_FAVORITE",
+                    payload: eventId
+                });
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
 
     return (
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
-            <EventTable events={state.events} onStartEdit={onStartEdit} onDelete={onDelete}/>
+            <EventTable events={state.events} onStartEdit={onStartEdit} onDelete={onDelete} onToggleFav={onToggleFav}/>
             <button onClick={() => dispatch({ type: "SET_EDITING", payload: "NEW" })}>
                 ➕ Add New Event
             </button>
