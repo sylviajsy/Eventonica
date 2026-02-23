@@ -2,6 +2,7 @@ import React, { useState, useEffect, useReducer } from 'react'
 import * as ioicons from 'react-icons/io5'
 import EventTable from './EventTable';
 import EventModal from './EventModal';
+import SearchBar from './SearchBar';
 
 const initialState = {
   events: [],
@@ -215,10 +216,30 @@ const ListEvents = () => {
         }
     }
 
+    const onSearch = async (searchParams) => {
+    try {
+        dispatch({ type: "FETCH_START" });
+
+        const response = await fetch(`http://localhost:8080/api/events/search?${searchParams}`);
+        
+        if (response.ok) {
+            const data = await response.json();
+            dispatch({ type: "FETCH_SUCCESS", payload: data });
+        } else {
+            const errorData = await response.json();
+            dispatch({ type: "FETCH_FAILURE", payload: errorData.error });
+        }
+    } catch (error) {
+        console.log("Search failed:", error);
+        dispatch({ type: "FETCH_FAILURE", payload: error.message });
+    }
+};
+
     return (
         <div className="mybody">
         <div className="list-events">
             <h2>Techtonica Events </h2>
+            <SearchBar onSearch={ onSearch }/>
             <EventTable events={state.events} onStartEdit={onStartEdit} onDelete={onDelete} onToggleFav={onToggleFav}/>
             <button onClick={() => dispatch({ type: "SET_EDITING", payload: "NEW" })}>
                 ➕ Add New Event
