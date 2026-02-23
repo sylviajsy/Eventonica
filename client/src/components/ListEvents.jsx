@@ -224,10 +224,15 @@ const ListEvents = () => {
         
         if (response.ok) {
             const data = await response.json();
+            if (data.length === 0) {
+                window.alert("No events found matching your criteria. Showing all events instead.");
+                loadEvents();
+                return;
+            }
             dispatch({ type: "FETCH_SUCCESS", payload: data });
         } else {
             const errorData = await response.json();
-            dispatch({ type: "FETCH_FAILURE", payload: errorData.error });
+            dispatch({ type: "FETCH_FAILURE", payload: errorData.error});
         }
     } catch (error) {
         console.log("Search failed:", error);
