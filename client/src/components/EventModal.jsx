@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import "../scss/EventModal.css"
+import "../scss/EventModal.scss"
 
 const EventModal = ({ events, onUpdate, onCloseEdit }) => {
     const [formData, setFormData] = useState({ ...events });
