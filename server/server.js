@@ -10,11 +10,6 @@ const PORT = process.env.PORT || 8080;
 app.use(cors());
 app.use(express.json());
 
-// // creates an endpoint for the route "/""
-// app.get('/', (req, res) => {
-//     res.json({ message: 'Hola, from My template ExpressJS with React-Vite' });
-// });
-
 // create the get all requests for events in the endpoint '/api/events'
 app.get('/api/events', async (req, res) => {
     try {
