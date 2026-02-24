@@ -17,14 +17,7 @@ const formatDate = (dateString) => {
 };
 
 const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
-    // const onUpdate = (toUpdateStudent) => {
-    //     toUpdate(toUpdateStudent)
-    // }
-
-    // const onDelete = (toDeleteStudent) => {
-    //     toDelete(toDeleteStudent)
-    // }
-
+   
     return (
            <table>
                 <thead>
@@ -36,6 +29,8 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                         <th>Category</th>
                         <th>Location</th>
                         <th>Duration</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
                     </tr>
                 </thead>
 
@@ -55,12 +50,12 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                             <td>{e.duration_minutes}</td>
                             <td>
                                 <button onClick={() => onStartEdit(e.id)}>
-                                    ✏️ Edit
+                                    ✏️
                                 </button>
                             </td>
                             <td>
                                 <button onClick={() => onDelete(e.id)}>
-                                    🗑️ Delete
+                                    🗑️
                                 </button>
                             </td>
                         </tr>
@@ -68,11 +63,7 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                 </tbody>
 
            </table>
-            
-            // <Button variant="outline-danger" onClick={()=>{onDelete(student)}} style={{padding: '0.6em', marginRight:'0.9em'}}><ioicons.IoTrash/></Button>
-            // <Button variant="outline-info" onClick={()=>{onUpdate(student)}} style={{padding: '0.6em'}}> <ioicons.IoSync/></Button>
     )
-
 }
 
 export default EventTable;

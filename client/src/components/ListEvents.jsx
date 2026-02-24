@@ -140,13 +140,6 @@ const ListEvents = () => {
         }
     }
 
-    // //A function to control the update in the parent
-    // const updateStudent = (savedStudent) => {
-    //     // console.log("Line 29 savedStudent", savedStudent);
-    //     // This function should update the whole list of students - 
-    //     loadStudents();
-    // }
-
     //A function to handle the Delete funtionality
     const onDelete = async (eventId) => {
         if (window.confirm("Are you sure you want to delete this event?")) {
@@ -258,7 +251,6 @@ const ListEvents = () => {
                     onUpdate={state.editingId === "NEW" ? onAdd : onUpdate}
                     onCloseEdit={onCloseEdit} />)}  
         </div>
-        {/* <MyForm key={editingStudent ? editingStudent.id : null} onSaveStudent={onSaveStudent} editingStudent={editingStudent} onUpdateStudent={updateStudent} /> */}
         </div>
     );
 }
