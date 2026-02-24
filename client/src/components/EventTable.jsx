@@ -2,6 +2,7 @@ import React from 'react';
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import * as ioicons from 'react-icons/io5'
+import "../scss/EventTable.scss"
 
 const formatDate = (dateString) => {
     if (!dateString) return "N/A";
@@ -19,6 +20,7 @@ const formatDate = (dateString) => {
 const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
    
     return (
+        <div className="event-table-container">
            <table>
                 <thead>
                     <tr>
@@ -63,6 +65,7 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                 </tbody>
 
            </table>
+        </div>
     )
 }
 
