@@ -19,39 +19,45 @@ const EventModal = ({ events, onUpdate, onCloseEdit }) => {
     <div className="event-modal">
         <h3>{events.id ? "Edit Event" : "Add New Event"}</h3>
         <form onSubmit={handleSubmit}>
-            <label>Event Name:</label>
+            <label>Event Name:
             <input name="name"
                     value={formData.name}
                     onChange={handleChange}
                     required/>
+             </label>
 
-            <label>Date:</label>
+            <label>Date:
             <input name="event_date"
                     type="date"
                     value={formData.event_date}
                     onChange={handleChange}
                     required/>
+            </label>
 
-            <label>Description:</label>
+            <label>Description:
             <input name="description"
                     value={formData.description || ''}
                     onChange={handleChange}/>
+            </label>
 
-            <label>Category:</label>
+            <label>Category:
             <input name="category"
                     value={formData.category || ''}
                     onChange={handleChange}/>
+            </label>
 
-            <label>Location:</label>
+            <label>Location:
             <input name="location"
                     value={formData.location || ''}
                     onChange={handleChange}/>
+            </label>
 
-            <label>Duration:</label>
+            <label>Duration:
             <input name="duration_minutes"
                     type="number"
                     value={formData.duration_minutes || ''}
                     onChange={handleChange}/>
+            </label>
             
             <button type="submit">Save</button>
             <button type="button" onClick={onCloseEdit}>Cancel</button>
