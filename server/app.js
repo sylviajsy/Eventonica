@@ -193,8 +193,4 @@ app.get("/db-test", async (req, res) => {
   res.json(result.rows);
 });
 
-// console.log that your server is up and running
-// app.listen(PORT, () => {
-//     console.log(`Hola, Server listening on ${PORT}`);
-// });
 module.exports = app;
