@@ -105,9 +105,9 @@ app.put('/api/events/:id', async (req, res) =>{
     console.log("In the server from the url - the event id", id);
     console.log("In the server, from the react - the event to be edited", updatedEvent);
     
-    const query = `UPDATE events SET name=$1, category=$2, event_date=$3, location=$4, description=$5, duration_minutes=$6, is_favorite=$7 WHERE id=${id} RETURNING *`;
+    const query = `UPDATE events SET name=$1, category=$2, event_date=$3, location=$4, description=$5, duration_minutes=$6, is_favorite=$7 WHERE id=$8 RETURNING *`;
     const values = [updatedEvent.name, updatedEvent.category, updatedEvent.event_date,
-        updatedEvent.location, updatedEvent.description, updatedEvent.duration_minutes, updatedEvent.is_favorite];
+        updatedEvent.location, updatedEvent.description, updatedEvent.duration_minutes, updatedEvent.is_favorite, id];
 
     try {
       const updated = await db.query(query, values);

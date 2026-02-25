@@ -59,8 +59,10 @@ const EventModal = ({ events, onUpdate, onCloseEdit }) => {
                     onChange={handleChange}/>
             </label>
             
-            <button type="submit">Save</button>
-            <button type="button" onClick={onCloseEdit}>Cancel</button>
+            <div class='button-group'>
+                <button type="submit">Save</button>
+                <button type="button" onClick={onCloseEdit}>Cancel</button>
+            </div>
         </form>
     </div>
     </div>
