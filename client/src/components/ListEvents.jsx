@@ -216,6 +216,7 @@ const ListEvents = () => {
         
         if (response.ok) {
             const data = await response.json();
+            console.log('Search data', data)
             if (data.length === 0) {
                 window.alert("No events found matching your criteria. Showing all events instead.");
                 loadEvents();
@@ -224,6 +225,7 @@ const ListEvents = () => {
             dispatch({ type: "FETCH_SUCCESS", payload: data });
         } else {
             const errorData = await response.json();
+            window.alert("Provide at least one of: name, category, date");
             dispatch({ type: "FETCH_FAILURE", payload: errorData.error});
         }
     } catch (error) {
