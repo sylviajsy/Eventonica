@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useReducer } from 'react'
-import * as ioicons from 'react-icons/io5'
 import EventTable from './EventTable';
 import EventModal from './EventModal';
 import SearchBar from './SearchBar';
