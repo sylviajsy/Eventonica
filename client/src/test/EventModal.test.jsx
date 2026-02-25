@@ -26,4 +26,17 @@ describe('EventModal Unit Test', () => {
 
         expect(screen.getByRole("heading", { name: "Edit Event" })).toBeInTheDocument();
     })
+
+    test('shows "Add New Event" when events.id exists', async () => {
+
+        render(
+            <EventModal 
+                events={''} 
+                onUpdate={vi.fn()} 
+                onCloseEdit={vi.fn()} 
+            />
+        );
+
+        expect(screen.getByRole("heading", { name: "Add New Event" })).toBeInTheDocument();
+    })
 })
