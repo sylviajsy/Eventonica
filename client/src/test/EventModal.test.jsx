@@ -84,4 +84,19 @@ describe('EventModal Test', () => {
                 duration_minutes: "90"
         }))
     })
+
+    test('calls onCloseEdit when Cancel is clicked', async () => {
+         const user = userEvent.setup();
+
+        render(
+             <EventModal 
+                events={mockEvent} 
+                onUpdate={mockUpdate} 
+                onCloseEdit={mockCloseEdit} 
+            />
+        )
+
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(mockCloseEdit).toHaveBeenCalledTimes(1);
+    })
 })
