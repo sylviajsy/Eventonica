@@ -13,8 +13,21 @@ app.use(express.json());
 // create the get all requests for events in the endpoint '/api/events'
 app.get('/api/events', async (req, res) => {
     try {
-        const { rows: events } = await db.query('SELECT * FROM events');
-        res.send(events);
+        const query = `
+            SELECT 
+                id, 
+                name, 
+                category, 
+                TO_CHAR(event_date, 'YYYY-MM-DD') as event_date, 
+                location, 
+                description, 
+                duration_minutes, 
+                is_favorite 
+            FROM events 
+            ORDER BY event_date ASC
+        `;
+        const { rows } = await db.query(query);
+        res.json(rows);
     } catch (e) {
         return res.status(500).json({ e });
     }
@@ -26,7 +39,7 @@ app.post('/api/events', async (req, res) => {
         const newEvents = {
             name: req.body.name,
             category: req.body.category,
-            event_date: req.body.event_date,
+            event_date: req.body.event_date ? req.body.event_date.substring(0, 10) : null,
             location: req.body.location,
             description: req.body.description,
             duration_minutes: req.body.duration_minutes,
@@ -80,10 +93,11 @@ app.put('/api/events/:id', async (req, res) =>{
     //console.log(req.params);
     //This will be the id that I want to find in the DB - the event to be updated
     const id = req.params.id
+    const cleanDate = req.body.event_date ? req.body.event_date.substring(0, 10) : null;
     const updatedEvent = { 
         name: req.body.name, 
         category: req.body.category, 
-        event_date: req.body.event_date,
+        event_date: cleanDate,
         location: req.body.location,
         description: req.body.description,
         duration_minutes: req.body.duration_minutes,

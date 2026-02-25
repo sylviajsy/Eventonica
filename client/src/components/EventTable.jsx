@@ -6,13 +6,9 @@ import "../scss/EventTable.scss"
 
 const formatDate = (dateString) => {
     if (!dateString) return "N/A";
-    const date = new Date(dateString);
-    
-    const yy = date.getFullYear().toString();
-    const mm = (date.getMonth() + 1).toString().padStart(2, '0');
-    const dd = date.getDate().toString().padStart(2, '0');
+    const cleanDate = dateString.toString().split('T')[0];
 
-    return `${yy}/${mm}/${dd}`;
+    return cleanDate.replace(/-/g, '/');
 };
 
 const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
