@@ -21,7 +21,7 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                         <th>Description</th>
                         <th>Category</th>
                         <th>Location</th>
-                        <th>Duration</th>
+                        <th>Duration(min)</th>
                         <th>Edit</th>
                         <th>Delete</th>
                     </tr>
