@@ -14,13 +14,16 @@ describe('EventModal Test', () => {
         duration_minutes: 20
     };
 
+    const mockUpdate=vi.fn();
+    const mockCloseEdit=vi.fn()
+
     test('shows "Edit Event" when events.id exists', () => {
 
         render(
             <EventModal 
                 events={mockEvent} 
-                onUpdate={vi.fn()} 
-                onCloseEdit={vi.fn()} 
+                onUpdate={mockUpdate} 
+                onCloseEdit={mockCloseEdit} 
             />
         );
 
@@ -32,8 +35,8 @@ describe('EventModal Test', () => {
         render(
             <EventModal 
                 events={''} 
-                onUpdate={vi.fn()} 
-                onCloseEdit={vi.fn()} 
+                onUpdate={mockUpdate} 
+                onCloseEdit={mockCloseEdit} 
             />
         );
 
@@ -44,8 +47,8 @@ describe('EventModal Test', () => {
         render(
             <EventModal 
                 events={mockEvent} 
-                onUpdate={vi.fn()} 
-                onCloseEdit={vi.fn()} 
+                onUpdate={mockUpdate} 
+                onCloseEdit={mockCloseEdit} 
             />
         );
 
@@ -55,5 +58,30 @@ describe('EventModal Test', () => {
         expect(screen.getByLabelText(/Category:/i)).toHaveValue("Education");
         expect(screen.getByLabelText(/Location:/i)).toHaveValue("online");
         expect(screen.getByLabelText(/Duration:/i)).toHaveValue(20);
+    })
+
+    test('updates formData when user types and calls onUpdate on Save', async() => {
+        const user = userEvent.setup();
+
+        render(
+             <EventModal 
+                events={mockEvent} 
+                onUpdate={mockUpdate} 
+                onCloseEdit={mockCloseEdit} 
+            />
+        )
+
+        // Change duration value
+        const durationInput = screen.getByLabelText(/Duration:/i);
+        await user.clear(durationInput);
+        await user.type(durationInput, "90");
+
+        await user.click(screen.getByRole("button", { name: "Save" }));
+
+        expect(mockUpdate).toHaveBeenCalledTimes(1);
+        expect(mockUpdate).toHaveBeenCalledWith(
+            expect.objectContaining({
+                duration_minutes: "90"
+        }))
     })
 })
