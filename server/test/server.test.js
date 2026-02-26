@@ -58,7 +58,7 @@ describe("Backend unit tests", () => {
   })
 
   test('POST /api/events - clean date, defaults favorite, casts duration', async () => {
-    db.query.mockResolvedValueOnce(mockDBResult);
+    db.query.mockResolvedValueOnce({rows: [{ id: 1, name: "Event 1", is_favorite: false }]});
 
     const handler = getHandler(app, "post", "/api/events");
     const res = mockRes();
@@ -75,17 +75,14 @@ describe("Backend unit tests", () => {
     });
 
     await handler(req, res);
-    expect(db.query).toHaveBeenCalledWith(
-        expect.stringContaining("INSERT INTO events"),
-        expect.arrayContaining([
-            "Event 1",
-            "2026-02-24",
-            90,
-            false
-        ])
-    );
 
-    expect(res.json).toHaveBeenCalledWith(mockDBResult.rows[0]);
+    const [sql, values] = db.query.mock.calls[0];
+    expect(sql).toMatch(/INSERT INTO events/i);
+    expect(values[2]).toBe("2026-02-24");
+    expect(values[5]).toBe(90);
+    expect(values[6]).toBe(false);
+
+    expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Event 1", is_favorite: false });
   })
 
   test('DELETE /api/events/:id -> returns deleted row', async() => {
