@@ -1,4 +1,49 @@
-**How to Test**
+# Eventonica
+
+# 🎯 Project Objective
+
+Eventonica is a full-stack event management application that allows users to create, edit, delete, search, and favorite events stored in a PostgreSQL database.
+
+This project was built using React, Express, and PostgreSQL to practice full CRUD operations, database integration, reducer-based state management, and testing across the frontend and backend.
+
+---
+
+## ✨Features
+
+- View events stored in a PostgreSQL database
+- Add new events
+- Edit existing events
+- Delete events
+- Favorite / unfavorite events
+- Search events by:
+  - Event name
+  - Category
+  - Date
+- Persistent database storage
+- Frontend and backend testing
+
+---
+
+## Technologies Used
+
+### Frontend
+- React
+- Vite
+- SCSS
+- useReducer
+- useState
+- Vitest
+- React Testing Library
+
+### Backend
+- Node.js
+- Express
+- PostgreSQL
+- Jest
+
+---
+
+### Getting Started
 1. Clone the Repository: `https://github.com/sylviajsy/Eventonica.git`
 2. Setup Environment Variables
   - Create a .env file using the provided example file:`cp .env.example .env`
@@ -26,3 +71,11 @@
 - Backend Tests (Jest)
   - `cd server`
   - `npm test` 
+
+---
+
+### Nice to have
+- User may be prompted with string auto-completion in search bar or from search bar dropdown with result of event names based on input string value in relation to event names.
+- AI-generated event category or descriptions.
+- Event sorting options (favorites first or upcoming events).
+- Calendar view integration.
