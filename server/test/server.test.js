@@ -10,6 +10,7 @@ function mockRes() {
   const res = {};
   res.status = jest.fn().mockReturnValue(res);
   res.json = jest.fn().mockReturnValue(res);
+  res.send = jest.fn().mockReturnValue(res);
   return res;
 }
 
@@ -23,6 +24,12 @@ function getHandler(app, method, path) {
   );
   return layer.route.stack[0].handle;
 }
+
+const mockDBResult = {
+        rows: [
+            { id: 1, name: "Event 1", event_date: "2026-02-20" }
+        ]
+    }
 
 describe("Backend unit tests", () => {
   beforeEach(() => {
@@ -51,11 +58,6 @@ describe("Backend unit tests", () => {
   })
 
   test('POST /api/events - clean date, defaults favorite, casts duration', async () => {
-    const mockDBResult = {
-        rows: [
-        { id: 1, name: "Event 1", is_favorite: false },
-        ],
-    }
     db.query.mockResolvedValueOnce(mockDBResult);
 
     const handler = getHandler(app, "post", "/api/events");
@@ -87,11 +89,6 @@ describe("Backend unit tests", () => {
   })
 
   test('DELETE /api/events/:id -> returns deleted row', async() => {
-    const mockDBResult = {
-        rows: [
-            { id: 1, name: "Event 1", event_date: "2026-02-20" }
-        ]
-    }
     db.query.mockResolvedValueOnce(mockDBResult);
 
     const handler = getHandler(app, "delete", "/api/events/:id");
@@ -101,5 +98,32 @@ describe("Backend unit tests", () => {
     await handler(req, res);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Event 1", event_date: "2026-02-20" });
+  })
+
+  test('PUT /api/events/:id -> updates an event', async() => {
+    db.query.mockResolvedValueOnce({ rows: [{ id: 1, name: "Updated Name" }]});
+
+    const handler = getHandler(app, "put", "/api/events/:id");
+    const res = mockRes();
+    const req = mockReq({
+        params: { id: "1" },
+        body: {
+            name: "Updated Name",
+            category: "Fun",
+            event_date: "2026-02-20T00:00:00.000Z",
+            location: "Austin",
+            description: "desc",
+            duration_minutes: 60,
+            is_favorite: true,
+        },
+    });
+
+    await handler(req, res);
+    const [sql, values] = db.query.mock.calls[0];
+    expect(sql).toMatch(/UPDATE events/i);
+    expect(values[2]).toBe("2026-02-20");
+    expect(values[7]).toBe("1");
+
+    expect(res.send).toHaveBeenCalledWith({ id: 1, name: "Updated Name" });
   })
 })
