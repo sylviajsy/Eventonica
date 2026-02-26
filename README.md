@@ -21,6 +21,7 @@ This project was built using React, Express, and PostgreSQL to practice full CRU
   - Date
 - Persistent database storage
 - Frontend and backend testing
+![Untitled design](https://github.com/user-attachments/assets/312fd457-ea70-4cf2-bc43-02e01d54def9)
 
 ---
 
