@@ -13,6 +13,10 @@ function mockRes() {
   return res;
 }
 
+function mockReq({ params = {}, body = {}, query = {} } = {}) {
+  return { params, body, query };
+}
+
 function getHandler(app, method, path) {
   const layer = app._router.stack.find(
     (l) => l.route && l.route.path === path && l.route.methods[method]
@@ -25,7 +29,7 @@ describe("Backend unit tests", () => {
     jest.clearAllMocks();
   });
 
-  test('GET /api/events', async () => {
+  test('GET /api/events - return all rows', async () => {
 
     db.query.mockResolvedValueOnce({
         rows: [
@@ -46,7 +50,39 @@ describe("Backend unit tests", () => {
     ]);
   })
 
-//   test('POST /api/events', async () => {
-    
-//   })
+  test('POST /api/events - clean date, defaults favorite, casts duration', async () => {
+    const mockDBResult = {
+        rows: [
+        { id: 1, name: "Event 1", event_date: "2026-02-20", is_favorite: false },
+        ],
+    }
+    db.query.mockResolvedValueOnce(mockDBResult);
+
+    const handler = getHandler(app, "post", "/api/events");
+    const res = mockRes();
+    const req = mockReq({
+      body: {
+        name: "Event 1",
+        category: "",
+        event_date: "2026-02-24T12:00:00.000Z",
+        location: "",
+        description: "",
+        duration_minutes: "90",
+        // is_favorite missing
+      },
+    });
+
+    await handler(req, res);
+    expect(db.query).toHaveBeenCalledWith(
+        expect.stringContaining("INSERT INTO events"),
+        expect.arrayContaining([
+            "Event 1",
+            "2026-02-24",
+            90,
+            false
+        ])
+    );
+
+    expect(res.json).toHaveBeenCalledWith(mockDBResult.rows[0]);
+  })
 })
