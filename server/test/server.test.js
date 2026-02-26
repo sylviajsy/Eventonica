@@ -53,7 +53,7 @@ describe("Backend unit tests", () => {
   test('POST /api/events - clean date, defaults favorite, casts duration', async () => {
     const mockDBResult = {
         rows: [
-        { id: 1, name: "Event 1", event_date: "2026-02-20", is_favorite: false },
+        { id: 1, name: "Event 1", is_favorite: false },
         ],
     }
     db.query.mockResolvedValueOnce(mockDBResult);
@@ -84,5 +84,22 @@ describe("Backend unit tests", () => {
     );
 
     expect(res.json).toHaveBeenCalledWith(mockDBResult.rows[0]);
+  })
+
+  test('DELETE /api/events/:id -> returns deleted row', async() => {
+    const mockDBResult = {
+        rows: [
+            { id: 1, name: "Event 1", event_date: "2026-02-20" }
+        ]
+    }
+    db.query.mockResolvedValueOnce(mockDBResult);
+
+    const handler = getHandler(app, "delete", "/api/events/:id");
+    const res = mockRes();
+    const req = mockReq({params: { id: "1" }});
+
+    await handler(req, res);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({ id: 1, name: "Event 1", event_date: "2026-02-20" });
   })
 })
