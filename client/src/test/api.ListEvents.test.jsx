@@ -47,4 +47,34 @@ describe('API Integration testing', () => {
         expect(await screen.findByText("Event 1")).toBeInTheDocument();
         expect(await screen.findByText("Event 2")).toBeInTheDocument();
     })
+
+    test('POST /api/events - add new event sends POST with JSON body', async () => {
+        const user = userEvent.setup();
+
+        // 1) initial GET
+        mockFetchJsonOnce([]);
+        // 2) POST response (created event)
+        mockFetchJsonOnce({ id: 1, name: "Event 1", event_date: "2026-02-20" });
+
+        render(<ListEvents />);
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
+
+        await user.click(screen.getByRole("button", { name: /Add New Event/i }));
+        await user.type(screen.getByLabelText(/event name/i), "Event 1");
+        await user.type(screen.getByLabelText(/date/i), "2026-02-20");
+
+        await user.click(screen.getByRole("button", { name: /save/i }));
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+
+        const [url, options] = globalThis.fetch.mock.calls[1];
+        expect(url).toContain("/api/events");
+        expect(options.method).toBe("POST");
+        expect(options.headers).toEqual(expect.objectContaining({ "Content-Type": "application/json" }));
+
+        const body = JSON.parse(options.body);
+        expect(body.name).toBe("Event 1");
+        expect(String(body.event_date)).toContain("2026-02-20");
+    })
 })
