@@ -107,6 +107,10 @@ describe('API Integration testing', () => {
 
         const body = JSON.parse(options.body);
         expect(body.name).toBe("New");
+
+        await waitFor(() => {
+            expect(screen.queryByText("New")).toBeInTheDocument();
+        });
     })
 
     test('DELETE /api/events/:id', async () => {
@@ -134,6 +138,10 @@ describe('API Integration testing', () => {
         const  [url, options]  = globalThis.fetch.mock.calls[1];
         expect(url).toContain("/api/events/1");
         expect(options.method).toBe("DELETE");
+
+        await waitFor(() => {
+            expect(screen.queryByText("Delete Me")).not.toBeInTheDocument();
+        });
     })
 
     test('PUT /api/events/:id/fav', async () => {
