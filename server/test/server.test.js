@@ -123,4 +123,27 @@ describe("Backend unit tests", () => {
 
     expect(res.send).toHaveBeenCalledWith({ id: 1, name: "Updated Name" });
   })
+
+  test('GET /api/events/search', async() => {
+    db.query.mockResolvedValueOnce({ rows: [{ id: 1, name: 'Techtonica Workshop' }] });
+
+    const handler = getHandler(app, "get", "/api/events/search");
+    const res = mockRes();
+    const req = {
+        query: { name: "Tech", category: "Edu" }
+    };
+
+    await handler(req, res);
+
+    const [sql, values] = db.query.mock.calls[0];
+
+    expect(sql).toMatch(/WHERE name ILIKE \$1 AND category ILIKE \$2/i);
+    expect(sql).toMatch(/ORDER BY event_date/i);
+
+    expect(values).toHaveLength(2);
+    expect(values[0]).toBe("%Tech%");
+    expect(values[1]).toBe("%Edu%");
+    
+    expect(res.json).toHaveBeenCalledWith([{ id: 1, name: 'Techtonica Workshop' }]);
+  })
 })
