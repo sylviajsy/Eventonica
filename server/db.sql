@@ -2,8 +2,10 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 13.3
--- Dumped by pg_dump version 14.2
+\restrict 6z3Cpf9Ae4cJjeh5t40uH67sImq3XrFGAOLvDatucbcaabZwsBXU7qpy9fLe7aj
+
+-- Dumped from database version 14.19 (Homebrew)
+-- Dumped by pg_dump version 14.19 (Homebrew)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -21,22 +23,30 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: students; Type: TABLE; Schema: public; Owner: -
+-- Name: events; Type: TABLE; Schema: public; Owner: techtonica
 --
 
-CREATE TABLE public.students (
+CREATE TABLE public.events (
     id integer NOT NULL,
-    firstname character varying(255),
-    lastname character varying(255),
-    is_current boolean
+    name text NOT NULL,
+    category text,
+    event_date date NOT NULL,
+    location text,
+    description text,
+    is_favorite boolean DEFAULT false NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    duration_minutes integer,
+    CONSTRAINT duration_positive CHECK (((duration_minutes IS NULL) OR (duration_minutes > 0)))
 );
 
 
+ALTER TABLE public.events OWNER TO techtonica;
+
 --
--- Name: students_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: events_id_seq; Type: SEQUENCE; Schema: public; Owner: techtonica
 --
 
-CREATE SEQUENCE public.students_id_seq
+CREATE SEQUENCE public.events_id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -45,44 +55,49 @@ CREATE SEQUENCE public.students_id_seq
     CACHE 1;
 
 
---
--- Name: students_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.students_id_seq OWNED BY public.students.id;
-
+ALTER TABLE public.events_id_seq OWNER TO techtonica;
 
 --
--- Name: students id; Type: DEFAULT; Schema: public; Owner: -
+-- Name: events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: techtonica
 --
 
-ALTER TABLE ONLY public.students ALTER COLUMN id SET DEFAULT nextval('public.students_id_seq'::regclass);
+ALTER SEQUENCE public.events_id_seq OWNED BY public.events.id;
 
 
 --
--- Data for Name: students; Type: TABLE DATA; Schema: public; Owner: -
+-- Name: events id; Type: DEFAULT; Schema: public; Owner: techtonica
 --
 
-COPY public.students (id, firstname, lastname, is_current) FROM stdin;
+ALTER TABLE ONLY public.events ALTER COLUMN id SET DEFAULT nextval('public.events_id_seq'::regclass);
+
+
+--
+-- Data for Name: events; Type: TABLE DATA; Schema: public; Owner: techtonica
+--
+
+COPY public.events (id, name, category, event_date, location, description, is_favorite, created_at, duration_minutes) FROM stdin;
+1	Birthday	Celebration	2026-02-20	Austin,TX	A birthday party for my bestie	f	2026-02-17 20:37:03.017481-06	\N
 \.
 
 
 --
--- Name: students_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: techtonica
 --
 
-SELECT pg_catalog.setval('public.students_id_seq', 1, false);
+SELECT pg_catalog.setval('public.events_id_seq', 1, true);
 
 
 --
--- Name: students students_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: events events_pkey; Type: CONSTRAINT; Schema: public; Owner: techtonica
 --
 
-ALTER TABLE ONLY public.students
-    ADD CONSTRAINT students_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY public.events
+    ADD CONSTRAINT events_pkey PRIMARY KEY (id);
 
 
 --
 -- PostgreSQL database dump complete
 --
+
+\unrestrict 6z3Cpf9Ae4cJjeh5t40uH67sImq3XrFGAOLvDatucbcaabZwsBXU7qpy9fLe7aj
 
