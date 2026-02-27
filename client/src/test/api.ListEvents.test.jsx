@@ -108,4 +108,31 @@ describe('API Integration testing', () => {
         const body = JSON.parse(options.body);
         expect(body.name).toBe("New");
     })
+
+    test('DELETE /api/events/:id', async () => {
+        const user = userEvent.setup();
+
+        // 1) initial GET with one event
+        mockFetchJsonOnce([{ id: 1, name: "Delete Me", event_date: "2026-02-20" }]);
+
+        // 2) PUT response
+        mockFetchJsonOnce({ id: 1, name: "Delete Me", event_date: "2026-02-20" });
+
+        // Mock confirm on pop up windown
+        const confirmSpy = vi.spyOn(window, 'confirm').mockImplementation(() => true);
+
+        render(<ListEvents />);
+
+        expect(await screen.findByText("Delete Me")).toBeInTheDocument();
+
+        await user.click(screen.getByRole("button", { name: /🗑️/i }));
+
+        expect(confirmSpy).toHaveBeenCalledWith("Are you sure you want to delete this event?");
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+
+        const  [url, options]  = globalThis.fetch.mock.calls[1];
+        expect(url).toContain("/api/events/1");
+        expect(options?.method).toBe("DELETE");
+    })
 })
