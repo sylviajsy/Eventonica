@@ -77,4 +77,35 @@ describe('API Integration testing', () => {
         expect(body.name).toBe("Event 1");
         expect(String(body.event_date)).toContain("2026-02-20");
     })
+
+    test('PUT /api/events/:id', async () => {
+        const user = userEvent.setup();
+
+        // 1) initial GET with one event
+        mockFetchJsonOnce([{ id: 1, name: "Old", event_date: "2026-02-20" }]);
+
+        // 2) PUT response
+        mockFetchJsonOnce({ id: 1, name: "New", event_date: "2026-02-20" });
+
+        render(<ListEvents />);
+
+        expect(await screen.findByText("Old")).toBeInTheDocument();
+
+        await user.click(screen.getByRole("button", { name: /✏️/i }));
+
+        const nameInput = screen.getByLabelText(/event name/i);
+        await user.clear(nameInput);
+        await user.type(nameInput, "New");
+
+        await user.click(screen.getByRole("button", { name: /save/i }));
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+
+        const [url, options] = globalThis.fetch.mock.calls[1];
+        expect(url).toContain("/api/events/1");
+        expect(options.method).toBe("PUT");
+
+        const body = JSON.parse(options.body);
+        expect(body.name).toBe("New");
+    })
 })
