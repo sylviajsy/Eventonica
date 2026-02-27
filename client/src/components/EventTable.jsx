@@ -31,9 +31,9 @@ const EventTable = ({ events, onStartEdit, onDelete, onToggleFav }) => {
                     {events.map((e) => (
                         <tr key={e.id}>
                             <td>
-                                <span onClick={() => onToggleFav(e.id)}>
+                                <button onClick={() => onToggleFav(e.id)}>
                                     {e.is_favorite ? "❤️" : "🤍"}
-                                </span>
+                                </button>
                             </td>
                             <td>{e.name}</td>
                             <td>{formatDate(e.event_date)}</td>

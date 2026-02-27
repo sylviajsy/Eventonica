@@ -133,6 +133,34 @@ describe('API Integration testing', () => {
 
         const  [url, options]  = globalThis.fetch.mock.calls[1];
         expect(url).toContain("/api/events/1");
-        expect(options?.method).toBe("DELETE");
+        expect(options.method).toBe("DELETE");
+    })
+
+    test('PUT /api/events/:id/fav', async () => {
+        const user = userEvent.setup();
+
+        // 1) initial GET with one event
+        mockFetchJsonOnce([{ id: 1, name: "Fav Me", event_date: "2026-02-20", is_favorite: false }]);
+
+        // 2) PUT response
+        mockFetchJsonOnce({ id: 1, name: "Fav Me", event_date: "2026-02-20", is_favorite: true });
+
+        render(<ListEvents />);
+
+        expect(await screen.findByText("Fav Me")).toBeInTheDocument();
+
+        const favButton = screen.getByRole("button", { name: /🤍|❤️/i }); 
+        expect(favButton).toHaveTextContent("🤍");
+        await user.click(favButton);
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+
+        const  [url, options]  = globalThis.fetch.mock.calls[1];
+        expect(url).toContain("/api/events/1");
+        expect(options.method).toBe("PUT");
+
+        await waitFor(() => {
+            expect(favButton).toHaveTextContent("❤️");
+        });
     })
 })
