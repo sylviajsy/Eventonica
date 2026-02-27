@@ -35,13 +35,8 @@ app.get('/api/events', async (req, res) => {
 app.post('/api/events', async (req, res) => {
     try {
         const newEvents = {
-            name: req.body.name,
-            category: req.body.category,
+            ...req.body,
             event_date: req.body.event_date ? req.body.event_date.substring(0, 10) : null,
-            location: req.body.location,
-            description: req.body.description,
-            duration_minutes: req.body.duration_minutes,
-            is_favorite: req.body.is_favorite
         };
 
         console.log([newEvents.name, newEvents.category, newEvents.event_date,
