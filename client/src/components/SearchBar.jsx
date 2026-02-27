@@ -16,11 +16,11 @@ const SearchBar = ({ onSearch }) => {
 
   return (
     <div className="search-section">
-            <input placeholder="Name" 
+            <input placeholder="Name"
                   onChange={e => setFilters({...filters, name: e.target.value})} />
-            <input placeholder="Category" 
+            <input placeholder="Category"
                   onChange={e => setFilters({...filters, category: e.target.value})} />
-            <input type="date" 
+            <input type="date"
                   onChange={e => setFilters({...filters, date: e.target.value})} />
             <button onClick={handleSearch}>Search</button>
         </div>

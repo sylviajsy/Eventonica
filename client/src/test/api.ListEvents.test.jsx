@@ -54,7 +54,7 @@ describe('API Integration testing', () => {
         // 1) initial GET
         mockFetchJsonOnce([]);
         // 2) POST response (created event)
-        mockFetchJsonOnce({ id: 1, name: "Event 1", event_date: "2026-02-20" });
+        mockFetchJsonOnce([{ id: 1, name: "Event 1", event_date: "2026-02-20" }]);
 
         render(<ListEvents />);
 
@@ -85,7 +85,7 @@ describe('API Integration testing', () => {
         mockFetchJsonOnce([{ id: 1, name: "Old", event_date: "2026-02-20" }]);
 
         // 2) PUT response
-        mockFetchJsonOnce({ id: 1, name: "New", event_date: "2026-02-20" });
+        mockFetchJsonOnce([{ id: 1, name: "New", event_date: "2026-02-20" }]);
 
         render(<ListEvents />);
 
@@ -119,8 +119,8 @@ describe('API Integration testing', () => {
         // 1) initial GET with one event
         mockFetchJsonOnce([{ id: 1, name: "Delete Me", event_date: "2026-02-20" }]);
 
-        // 2) PUT response
-        mockFetchJsonOnce({ id: 1, name: "Delete Me", event_date: "2026-02-20" });
+        // 2) Delete response
+        mockFetchJsonOnce([{ id: 1, name: "Delete Me", event_date: "2026-02-20" }]);
 
         // Mock confirm on pop up windown
         const confirmSpy = vi.spyOn(window, 'confirm').mockImplementation(() => true);
@@ -151,7 +151,7 @@ describe('API Integration testing', () => {
         mockFetchJsonOnce([{ id: 1, name: "Fav Me", event_date: "2026-02-20", is_favorite: false }]);
 
         // 2) PUT response
-        mockFetchJsonOnce({ id: 1, name: "Fav Me", event_date: "2026-02-20", is_favorite: true });
+        mockFetchJsonOnce([{ id: 1, name: "Fav Me", event_date: "2026-02-20", is_favorite: true }]);
 
         render(<ListEvents />);
 
@@ -170,5 +170,32 @@ describe('API Integration testing', () => {
         await waitFor(() => {
             expect(favButton).toHaveTextContent("❤️");
         });
+    })
+
+    test('GET /api/events/search', async () => {
+        const user = userEvent.setup();
+
+        // 1) initial GET with one event
+        mockFetchJsonOnce([]);
+
+        // 2) Search response
+        mockFetchJsonOnce([{ id: 1, name: "Eventonica", event_date: "2026-02-20" }]);
+
+        render(<ListEvents />);
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
+
+        const nameInput = screen.getByPlaceholderText(/name/i);
+
+        await user.type(nameInput, "Eventonica");
+        await user.click(screen.getByRole("button", { name: /search/i }));
+
+        await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+
+        const  [url, options]  = globalThis.fetch.mock.calls[1];
+        expect(url).toContain("/api/events/search");
+        expect(url).toMatch(/name=Eventonica/i);
+
+        expect(await screen.findByText("Eventonica")).toBeInTheDocument();
     })
 })
